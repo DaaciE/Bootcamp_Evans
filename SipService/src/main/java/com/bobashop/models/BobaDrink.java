@@ -13,39 +13,51 @@ public abstract class BobaDrink extends Product {
     private Temperature temperature;
     private TeaBase teaBase;
     private MilkType milkType;
-    private List<Syrup> syrup = new ArrayList<>();
+    private List<Syrup> syrups = new ArrayList<>();
     private Sweetness sweetness;
-    private List<Topping> topping = new ArrayList<>();
+    private List<Topping> toppings = new ArrayList<>();
 
     public BobaDrink(String name, Size size, Temperature temperature, TeaBase teaBase,
-                     MilkType milkType, List<Syrup> syrup, Sweetness sweetness, List<Topping> topping) {
+                     MilkType milkType, List<Syrup> syrups, Sweetness sweetness, List<Topping> toppings) {
         super(name);
         this.size = size;
         this.temperature = temperature;
         this.teaBase = teaBase;
         this.milkType = milkType;
-        this.syrup = syrup;
+        this.syrups = syrups;
         this.sweetness = sweetness;
-        this.topping = topping;
+        this.toppings = toppings;
+    }
+
+    public Size getSize() {
+        return size;
     }
 
     public void addTopping(ToppingType type){
         Topping newTopping = new Topping(type, false);
-        topping.add(newTopping);
+        toppings.add(newTopping);
     }
-    public void removeTopping(ToppingType type){
 
-        for(Topping currentTopping : topping) {
+    public void removeTopping(ToppingType type){
+        for(Topping currentTopping : toppings) {
             if (currentTopping.getToppingType() == type) {
-                topping.remove(currentTopping);
+                toppings.remove(currentTopping);
                 return;
             }
         }
     }
 
-    public void requestExtra(ToppingType type){}
+    public void requestExtra(ToppingType type) {
+        for (Topping currentTopping : toppings) {
+            if (currentTopping.getToppingType() == type) {
+                currentTopping.setExtra(true);
+            }
+        }
+    }
 
-    protected void addSyrup(Syrup syrup){}
+    protected void addSyrup(Syrup syrup){
+        syrups.add(syrup);
+    }
 
     protected void setTemperature(Temperature temperature) {
         this.temperature = temperature;
@@ -62,11 +74,46 @@ public abstract class BobaDrink extends Product {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        BigDecimal basePrice = BigDecimal.ZERO;
+        BigDecimal selectedBaseToppings = BigDecimal.ZERO;
+
+        switch (size){
+            case SMALL:
+                basePrice = new BigDecimal("4.50");
+                break;
+
+            case MEDIUM:
+                basePrice = new BigDecimal("5.50");
+                break;
+
+            case LARGE:
+                basePrice = new BigDecimal("6.50");
+        }
+
+        for (Topping currentTopping : toppings){
+            selectedBaseToppings = selectedBaseToppings.add(currentTopping.getPrice(size));
+        }
+
+        BigDecimal finalTotal = basePrice.add(selectedBaseToppings);
+        return finalTotal;
+
     }
 
     @Override
     public String getDetails() {
-        return getName();
+        String toppingdisplay = "";
+
+        for(Topping details : toppings){
+            toppingdisplay += details.getToppingType();
+            if (details.isExtra()){
+                toppingdisplay += "(Extra)";
+            }
+            toppingdisplay += ", ";
+        }
+
+        return getName() + "\nSize: " + size + "(" + size.getOunces() + " oz)" +
+                "\nTemperature: " + temperature + "\nTea Base: " + teaBase + "\nMilk: " + milkType +
+                "\nSweetness: " + sweetness.getPercentage() + "%" + "\nSyrups: [" + syrups + "]" +
+                "\nToppings: [" + toppingdisplay + "]";
     }
 }

@@ -104,16 +104,19 @@ public abstract class BobaDrink extends Product {
         String toppingdisplay = "";
 
         for(Topping details : toppings){
+            if (!toppingdisplay.isEmpty()) {
+                toppingdisplay += ", ";
+            }
             toppingdisplay += details.getToppingType();
-            if (details.isExtra()){
+
+            if (details.isExtra()) {
                 toppingdisplay += "(Extra)";
             }
-            toppingdisplay += ", ";
         }
 
-        return getName() + "\nSize: " + size + "(" + size.getOunces() + " oz)" +
-                "\nTemperature: " + temperature + "\nTea Base: " + teaBase + "\nMilk: " + milkType +
-                "\nSweetness: " + sweetness.getPercentage() + "%" + "\nSyrups: [" + syrups + "]" +
-                "\nToppings: [" + toppingdisplay + "]";
+        return getName() + "\nSize: " + size + "(" + size.getOunces() + "oz)" +
+                "\nTemperature: " + temperature + "\nTea: " + teaBase + "\nMilk: " + milkType +
+                "\nSweetness: " + sweetness.getPercentage() + "%" + "\nSyrup(s): [" + syrups + "]" +
+                "\nTopping(s): [" + toppingdisplay + "]";
     }
 }

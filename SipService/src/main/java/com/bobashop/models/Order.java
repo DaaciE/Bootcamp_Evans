@@ -16,6 +16,18 @@ public class Order {
         this.products = new ArrayList<>();
     }
 
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public LocalDateTime getDateTime() {
+        return dateTime;
+    }
+
+    public List<Product> getProducts() {
+        return List.copyOf(products);
+    }
+
     public void addProduct(Product product){
         products.add(product);
     }

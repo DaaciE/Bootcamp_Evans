@@ -1,0 +1,18 @@
+                   SipService
+       At your service, one sip at a time
+==================================================
+Customer: daaci
+Date: December 4, 2026
+Time: 3:22 AM
+
+Taro Ever After                            $6.55
+Size: SMALL(16oz)
+Temperature: COLD
+Tea: BLACK
+Milk: COCONUT
+Sweetness: 75%
+Syrup(s): [[TARO]]
+Topping(s): [TAPIOCA, VANILLA_FOAM(Extra)]
+
+==================================================
+TOTAL:                                     $6.55

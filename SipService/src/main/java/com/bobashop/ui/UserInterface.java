@@ -967,7 +967,7 @@ public class UserInterface {
 
         while (true) {
 
-            System.out.println(LAVENDER + BOLD + "\n       THE FINISHING TOUCH" + RESET);
+            System.out.println(LAVENDER + BOLD + "\n          THE FINISHING TOUCH" + RESET);
             System.out.println(BLUSH + ITALIC + "Being extra is encouraged here.\n" + RESET);
 
             System.out.println(CREAM + "[1] Add a topping" + RESET);
@@ -984,7 +984,7 @@ public class UserInterface {
                 case 1:
                     ToppingType[] toppingTypes = ToppingType.values();
 
-                    System.out.println(LAVENDER + BOLD + "\n       A LITTLE PERSONALITY" + RESET);
+                    System.out.println(LAVENDER + BOLD + "\n     A LITTLE PERSONALITY" + RESET);
                     System.out.println(BLUSH + ITALIC + "More is more, apparently.\n" + RESET);
 
                     for (int i = 0; i < toppingTypes.length; i++) {
@@ -1009,7 +1009,7 @@ public class UserInterface {
                 case 2:
                     List<Topping> removalToppings = customBoba.getToppings();
 
-                    System.out.println(LAVENDER + BOLD + "\n           LESS IS MORE" + RESET);
+                    System.out.println(LAVENDER + BOLD + "\n                LESS IS MORE" + RESET);
                     System.out.println(BLUSH + ITALIC + "A change of heart? We understand.\n" + RESET);
 
                     if (removalToppings.isEmpty()) {
@@ -1039,7 +1039,7 @@ public class UserInterface {
                     List<Topping> extraToppings = customBoba.getToppings();
 
                     System.out.println(LAVENDER + BOLD + "\n          A LITTLE EXTRA" + RESET);
-                    System.out.println(BLUSH + ITALIC + "Extra? Naturally.\n" + RESET);
+                    System.out.println(BLUSH + ITALIC + "        Extra? Naturally.\n" + RESET);
 
                     if (extraToppings.isEmpty()) {
                         System.out.println(ROSE + "Extra of nothing? That's a first!\n" + RESET);
@@ -1247,7 +1247,7 @@ public class UserInterface {
                     System.out.println("");
                 }
             }
-            System.out.println(LAVENDER + "-".repeat(50) + "\n" + RESET);
+            System.out.println(LAVENDER + "-".repeat(50) + RESET);
             System.out.printf(MILK_TEA + BOLD + "%-34s%10s" + RESET + "%n", "THE DAMAGE:", "$" + currentOrder.getTotal());
         }
     }
@@ -1256,7 +1256,7 @@ public class UserInterface {
         RefresherType[] refresherTypes = RefresherType.values();
 
         System.out.println(LAVENDER + BOLD + "      A LITTLE REFRESHER" + RESET);
-        System.out.println(BLUSH + ITALIC + "A little refresh wouldn't hurt\n" + RESET);
+        System.out.println(BLUSH + ITALIC + "A little refresh wouldn't hurt" + RESET);
         System.out.println(LAVENDER + "-".repeat(50) + "\n" + RESET);
 
         for (int i = 0; i < refresherTypes.length; i++) {
@@ -1290,7 +1290,7 @@ public class UserInterface {
         SnackType[] snackTypes = SnackType.values();
 
         System.out.println(LAVENDER + BOLD + "      A LITTLE BITE" + RESET);
-        System.out.println(BLUSH + ITALIC + "Because sipping isn't enough\n" + RESET);
+        System.out.println(BLUSH + ITALIC + "Because sipping isn't enough" + RESET);
         System.out.println(LAVENDER + "-".repeat(50) + "\n" + RESET);
 
         for (int i = 0; i < snackTypes.length; i++) {
@@ -1321,7 +1321,7 @@ public class UserInterface {
         }
 
         System.out.println(LAVENDER + BOLD + "             CHECK, PLEASE!" + RESET);
-        System.out.println(BLUSH + ITALIC + "     Taste isn't free, unfortunately.\n" + RESET);
+        System.out.println(BLUSH + ITALIC + "     Taste isn't free, unfortunately." + RESET);
         System.out.println(LAVENDER + "-".repeat(50) + "\n" + RESET);
 
         displayOrder();

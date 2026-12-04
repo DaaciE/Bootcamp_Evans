@@ -7,6 +7,8 @@ import java.util.List;
 public enum SignatureRecipe {
     BROWN_SUGAR_BLISS("Brown Sugar Bliss", Temperature.COLD,TeaBase.BLACK,MilkType.WHOLE,Sweetness.THREE_QUARTERS,List.of(Syrup.BROWN_SUGAR),List.of(ToppingType.TAPIOCA, ToppingType.VANILLA_FOAM)),
     BERRY_IN_LOVE("Berry in Love", Temperature.COLD, TeaBase.MATCHA,MilkType.OAT,Sweetness.HALF,List.of(Syrup.STRAWBERRY),List.of(ToppingType.STRAWBERRY_PEARL, ToppingType.STRAWBERRY_FOAM,ToppingType.COCONUT_JELLY));
+    //TARO_EVER_AFTER("Taro Ever After",Temperature.COLD,TeaBase.BLACK,MilkType.COCONUT,Sweetness.THREE_QUARTERS,List.of(Syrup.TARO),List.of(ToppingType.TAPIOCA, ToppingType.VANILLA_FOAM))
+    //MATCHA_MADE_IN_HEAVEN("Matcha Made in Heaven",Temperature.COLD,TeaBase.MATCHA,MilkType.OAT,Sweetness.HALF,List.of(Syrup.CARAMEL),List.of(ToppingType.TAPIOCA, ToppingType.CHEESE_FOAM)
 
     private final String displayName;
     private final Temperature temperature;

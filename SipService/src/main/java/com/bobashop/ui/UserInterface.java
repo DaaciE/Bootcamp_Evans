@@ -1,13 +1,7 @@
 package com.bobashop.ui;
 
-import com.bobashop.enums.RefresherType;
-import com.bobashop.enums.Size;
-import com.bobashop.enums.SnackType;
-import com.bobashop.enums.TeaBase;
-import com.bobashop.models.Order;
-import com.bobashop.models.Product;
-import com.bobashop.models.Refresher;
-import com.bobashop.models.Snack;
+import com.bobashop.enums.*;
+import com.bobashop.models.*;
 import com.bobashop.persistence.ReceiptManager;
 
 import java.time.format.DateTimeFormatter;
@@ -68,12 +62,11 @@ public class UserInterface {
         }
     }
 
-    private void
-    displayOrderScreen(){
+    private void displayOrderScreen(){
         String userInput = "";
 
         while (true) {
-            System.out.println("    AT YOUR SERVICE");
+            System.out.println("\n    AT YOUR SERVICE");
             System.out.println("What are we sipping today?");
             System.out.println();
             System.out.println("[1] The Usual? Never");
@@ -96,18 +89,15 @@ public class UserInterface {
                     break;
 
                 case  "2":
+                    selectSignatureBoba();
                     break;
 
                 case "3":
                     addRefresher();
-                    System.out.println("TEST: " + currentOrder.getProducts().size());
-                    System.out.println("TEST TOTAL: $" + currentOrder.getTotal());
                     break;
 
                 case "4":
                     addSnack();
-                    System.out.println("TEST: " + currentOrder.getProducts().size());
-                    System.out.println("TEST TOTAL: $" + currentOrder.getTotal());
                     break;
 
                 case "5":
@@ -115,6 +105,21 @@ public class UserInterface {
                     break;
 
                 case "6":
+                    System.out.println("               SCRATCH THAT!");
+                    System.out.println("A change of heart? You haven't even committed.\n");
+                    System.out.println("-".repeat(50) + "\n");
+
+                    if (!currentOrder.isEmpty()){
+                        displayOrder();
+
+                        System.out.println("Which item are you writing off?");
+                        int itemRemoval = promptForChoice(currentOrder.getProducts().size());
+
+                        currentOrder.removeProduct(itemRemoval - 1);
+                        System.out.println("Just like that, it's history!");
+                    } else {
+                        System.out.println("Not a sip, not a bite. How tragic.\n");
+                    }
                     break;
 
                 case "7":
@@ -134,10 +139,141 @@ public class UserInterface {
         }
     }
 
-
-
     private void buildCustomBoba(){}
-    private void selectSignatureBoba(){}
+
+    private void selectSignatureBoba(){
+        SignatureRecipe[] signatureRecipes = SignatureRecipe.values();
+
+        System.out.println("               THE MAIN CHARACTER!");
+        System.out.println("           We spilled that rumor");
+        System.out.println("-".repeat(50) + "\n");
+
+        for (int i = 0; i < signatureRecipes.length; i++) {
+            System.out.println("[" + (i + 1) + "] " +
+                    signatureRecipes[i].getDisplayName());
+        }
+
+        System.out.println("\n      THE SIPPING RATES");
+
+        for (Size size : Size.values()) {
+            SignatureBoba menuSignature = new SignatureBoba(signatureRecipes[0], size);
+
+            System.out.printf("%-10s (%doz)  $%s%n",
+                    size,
+                    size.getOunces(),
+                    menuSignature.getPrice());
+        }
+        System.out.println("Who's stealing the spotlight today?");
+
+        int signatureInput = promptForChoice(signatureRecipes.length);
+
+        SignatureRecipe selectedSignature = signatureRecipes[signatureInput - 1];
+
+        SignatureBoba signatureBoba = new SignatureBoba(selectedSignature, promptForSize());
+
+    while (true){
+        while (true) {
+            System.out.println("       A LITTLE PERSONAL TOUCH");
+            System.out.println("        Particular, aren't we?\n");
+
+            System.out.println("[1] Add a topping");
+            System.out.println("[2] Remove a topping");
+            System.out.println("[3] Make it extra");
+            System.out.println("[4] She's perfect. Add to order!");
+
+            System.out.println("\nHow particular are we feeling today?");
+
+            int customizationInput = promptForChoice(4);
+
+            switch (customizationInput) {
+                case 1:
+                    ToppingType[] toppingTypes = ToppingType.values();
+
+                    System.out.println("\n      THE FINISHING TOUCH");
+                    System.out.println("Being extra is encouraged here.\n");
+
+                    for (int i = 0; i < toppingTypes.length; i++) {
+                        System.out.println("[" + (i + 1) + "] " + toppingTypes[i]);
+                    }
+
+                    System.out.println("\nWhat are we adding?");
+                    int toppingInput = promptForChoice(toppingTypes.length);
+
+                    ToppingType selectedTopping = toppingTypes[toppingInput - 1];
+
+                    signatureBoba.addTopping(selectedTopping);
+
+                    System.out.println("\nA little more personality. Consider it added!\n");
+                    break;
+
+                case 2:
+                    List<Topping> removalToppings = signatureBoba.getToppings();
+
+                    System.out.println("\n      LESS IS MORE");
+                    System.out.println("A change of heart? We understand.\n");
+
+                    if (removalToppings.isEmpty()) {
+                        System.out.println("Nothing to write off. You're in the clear!\n");
+                        break;
+                    }
+
+                    for (int i = 0; i < removalToppings.size(); i++) {
+                        System.out.println("[" + (i + 1) + "] " +
+                                removalToppings.get(i).getToppingType());
+                    }
+
+                    System.out.println("\nWhat's getting the boot?");
+                    int removalInput = promptForChoice(removalToppings.size());
+
+                    ToppingType selectedRemoval = removalToppings.get(removalInput - 1).getToppingType();
+
+                    signatureBoba.removeTopping(selectedRemoval);
+
+                    System.out.println("\nJust like that, it's history!\n");
+                    break;
+
+                case 3:
+                    List<Topping> extraToppings = signatureBoba.getToppings();
+
+                    System.out.println("\n      A LITTLE EXTRA");
+                    System.out.println("Extra? Naturally.\n");
+
+                    if (extraToppings.isEmpty()) {
+                        System.out.println("Extra of nothing? That's a first!\n");
+                        break;
+                    }
+
+                    for (int i = 0; i < extraToppings.size(); i++) {
+                        System.out.println("[" + (i + 1) + "] " +
+                                extraToppings.get(i).getToppingType() +
+                                (extraToppings.get(i).isExtra() ? " (Extra)" : ""));
+                    }
+
+                    System.out.println("\nWhat can't you get enough of?");
+                    int extraInput = promptForChoice(extraToppings.size());
+
+                    Topping selectedExtra = extraToppings.get(extraInput - 1);
+
+                    if (selectedExtra.isExtra()) {
+                        System.out.println("\nAlready extra. How much more dramatic can we get?\n");
+                    } else {
+                        signatureBoba.requestExtra(selectedExtra.getToppingType());
+                        System.out.println("\nA little excessive, but we respect it!\n");
+                    }
+                    break;
+
+                case 4:
+                    currentOrder.addProduct(signatureBoba);
+                    System.out.println("\n" + signatureBoba.getName() +
+                            "? A star in the making. Consider it added!\n");
+                    return;
+            }
+        }
+
+    }
+
+
+    }
 
     private void displayOrder(){
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMMM d, yyyy");
@@ -145,17 +281,19 @@ public class UserInterface {
 
         System.out.println("           SO, HERE'S THE TEA!");
         System.out.println("Let's see what you've gotten yourself into\n");
+        System.out.println("-".repeat(50) + "\n");
+
         if(currentOrder.isEmpty()){
             System.out.println("No tea to spill just yet. Your order is empty!\n");
         }else{
             System.out.println("Customer: " + currentOrder.getCustomerName());
             System.out.println("Date: " + currentOrder.getDateTime().format(dateFormatter));
             System.out.println("Time: " + currentOrder.getDateTime().format(timeFormatter));
-            System.out.println("=".repeat(50) + "\n");
+            System.out.println("-".repeat(50) + "\n");
 
             List<Product> products = currentOrder.getProducts();
             for(int i = 0; i < products.size(); i++){
-                System.out.printf("[%d] %-30s%10s%n\n",
+                System.out.printf("[%d] %-30s%10s%n",
                         (i + 1),
                         products.get(i).getName(),
                         "$" + products.get(i).getPrice());
@@ -168,8 +306,11 @@ public class UserInterface {
 
                 if (!details.isEmpty()){
                     System.out.println(details);
+                    System.out.println("");
                 }
-            }
+        }
+            System.out.println("-".repeat(50) + "\n");
+            System.out.printf("%-34s%10s%n", "THE DAMAGE:", "$" + currentOrder.getTotal());
         }
     }
 
@@ -178,6 +319,7 @@ public class UserInterface {
 
         System.out.println("      A LITTLE REFRESHER");
         System.out.println("A little refresh wouldn't hurt\n");
+        System.out.println("-".repeat(50) + "\n");
 
         for (int i = 0; i < refresherTypes.length; i++) {
             System.out.println("[" + (i + 1) + "] " +
@@ -211,6 +353,7 @@ public class UserInterface {
 
         System.out.println("      A LITTLE BITE");
         System.out.println("Because sipping isn't enough\n");
+        System.out.println("-".repeat(50) + "\n");
 
         for (int i = 0; i < snackTypes.length; i++) {
             Snack menuSnack = new Snack(snackTypes[i]);

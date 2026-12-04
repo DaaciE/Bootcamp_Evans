@@ -33,6 +33,10 @@ public abstract class BobaDrink extends Product {
         return size;
     }
 
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
     public void addTopping(ToppingType type){
         Topping newTopping = new Topping(type, false);
         toppings.add(newTopping);

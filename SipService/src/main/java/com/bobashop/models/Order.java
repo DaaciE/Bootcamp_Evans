@@ -31,6 +31,7 @@ public class Order {
     public void addProduct(Product product){
         products.add(product);
     }
+
     public void removeProduct(int index){
         products.remove(index);
     }

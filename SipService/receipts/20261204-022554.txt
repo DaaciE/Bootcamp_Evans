@@ -1,0 +1,45 @@
+                   SipService
+       At your service, one sip at a time
+==================================================
+Customer: daci
+Date: December 4, 2026
+Time: 2:25 AM
+
+Custom Boba                                $4.50
+Size: SMALL(16oz)
+Temperature: COLD
+Tea: BLACK
+Milk: COCONUT
+Sweetness: 50%
+Syrup(s): [[BROWN_SUGAR, BROWN_SUGAR, BROWN_SUGAR]]
+Topping(s): []
+
+Custom Boba                                $5.50
+Size: MEDIUM(20oz)
+Temperature: HOT
+Tea: OOLONG
+Milk: ALMOND
+Sweetness: 75%
+Syrup(s): [[VANILLA]]
+Topping(s): []
+
+Custom Boba                                $6.50
+Size: LARGE(24oz)
+Temperature: COLD
+Tea: GREEN
+Milk: OAT
+Sweetness: 0%
+Syrup(s): [[HONEY, HONEY]]
+Topping(s): []
+
+Custom Boba                                $5.50
+Size: MEDIUM(20oz)
+Temperature: COLD
+Tea: BLACK
+Milk: WHOLE
+Sweetness: 50%
+Syrup(s): [[MANGO, STRAWBERRY]]
+Topping(s): []
+
+==================================================
+TOTAL:                                    $22.00

@@ -1,0 +1,27 @@
+                   SipService
+       At your service, one sip at a time
+==================================================
+Customer: daaci
+Date: December 4, 2026
+Time: 2:57 AM
+
+Mango Passion Refresher                    $3.00
+Size: SMALL (16oz)
+
+Mango Passion Refresher                    $3.75
+Size: MEDIUM (20oz)
+
+Kimbap                                     $3.50
+Mango Sticky Rice                          $3.50
+Brown Sugar Bliss                          $8.25
+Size: SMALL(16oz)
+Temperature: COLD
+Tea: BLACK
+Milk: WHOLE
+Sweetness: 75%
+Syrup(s): [[BROWN_SUGAR]]
+Topping(s): [TAPIOCA, VANILLA_FOAM, TAPIOCA, TAPIOCA]
+
+Onigiri                                    $3.50
+==================================================
+TOTAL:                                    $25.50

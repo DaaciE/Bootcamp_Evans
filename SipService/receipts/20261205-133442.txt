@@ -1,0 +1,19 @@
+                   SipService
+       At your service, one sip at a time
+==================================================
+Customer: latoya jackson
+Date: December 5, 2026
+Time: 1:34 PM
+
+Kimbap                                     $3.50
+Matcha Made in Heaven                      $6.00
+Size: SMALL(16oz)
+Temperature: Cold
+Tea: Matcha
+Milk: Oat
+Sweetness: 50%
+Syrup(s): [[Caramel]]
+Topping(s): [Tapioca(Extra), Aloe Vera]
+
+==================================================
+TOTAL:                                     $9.50

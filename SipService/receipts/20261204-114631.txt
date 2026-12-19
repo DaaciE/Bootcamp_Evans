@@ -1,0 +1,31 @@
+                   SipService
+       At your service, one sip at a time
+==================================================
+Customer: daaci
+Date: December 4, 2026
+Time: 11:46 AM
+
+Custom Boba                                $8.50
+Size: MEDIUM(20oz)
+Temperature: Cold
+Tea: Black
+Milk: Coconut
+Sweetness: 50%
+Syrup(s): [[Brown Sugar, Vanilla, Honey]]
+Topping(s): [Tapioca, Tapioca]
+
+Berry in Love                              $6.25
+Size: SMALL(16oz)
+Temperature: Cold
+Tea: Matcha
+Milk: Oat
+Sweetness: 50%
+Syrup(s): [[Strawberry]]
+Topping(s): [Strawberry Pearl, Strawberry Foam, Coconut Jelly]
+
+Mango Passion Refresher                    $3.00
+Size: SMALL (16oz)
+
+Kimbap                                     $3.50
+==================================================
+TOTAL:                                    $21.25

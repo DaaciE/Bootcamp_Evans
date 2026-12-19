@@ -1,0 +1,42 @@
+                   SipService
+       At your service, one sip at a time
+==================================================
+Customer: Daaci
+Date: December 4, 2026
+Time: 10:14 AM
+
+Custom Boba                                $5.50
+Size: SMALL(16oz)
+Temperature: COLD
+Tea: BLACK
+Milk: ALMOND
+Sweetness: 50%
+Syrup(s): [[Brown Sugar, Taro, Honey]]
+Topping(s): [Tapioca]
+
+Custom Boba                                $7.00
+Size: SMALL(16oz)
+Temperature: COLD
+Tea: BLACK
+Milk: COCONUT
+Sweetness: 75%
+Syrup(s): [[Mango, Honey]]
+Topping(s): [Tapioca, Lychee Pearl(Extra)]
+
+Brown Sugar Bliss                          $9.75
+Size: LARGE(24oz)
+Temperature: COLD
+Tea: BLACK
+Milk: WHOLE
+Sweetness: 75%
+Syrup(s): [[Brown Sugar]]
+Topping(s): [Tapioca, Vanilla Foam]
+
+Peach Hibiscus Refresher                   $4.50
+Size: LARGE (24oz)
+
+Kimbap                                     $3.50
+Mochi                                      $3.50
+Mango Sticky Rice                          $3.50
+==================================================
+TOTAL:                                    $37.25

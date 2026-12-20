@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
+public interface VehicleRepository extends JpaRepository<Vehicle, String> {
     List<Vehicle> findByMakeContainingIgnoreCase(String make);
-
+    List<Vehicle> findByModelContainingIgnoreCase(String model);
 }

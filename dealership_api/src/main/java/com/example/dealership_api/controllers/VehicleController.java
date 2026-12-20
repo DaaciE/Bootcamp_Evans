@@ -1,6 +1,7 @@
 package com.example.dealership_api.controllers;
 
 import com.example.dealership_api.entities.Vehicle;
+import com.example.dealership_api.entities.VehicleType;
 import com.example.dealership_api.services.VehicleService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.swing.text.html.HTML;
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -20,8 +22,19 @@ public class VehicleController {
     private VehicleService vehicleService;
 
     @GetMapping
-    public ResponseEntity<List<Vehicle>> getAllVehicles(){
-        List<Vehicle> vehicles = vehicleService.getAllVehicles();
+    public ResponseEntity<List<Vehicle>> getAllVehicles(
+            @RequestParam(required = false) String make,
+            @RequestParam(required = false) String model,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) VehicleType type,
+            @RequestParam(required = false) Integer minYear,
+            @RequestParam(required = false) Integer maxYear,
+            @RequestParam(required = false) Integer minMiles,
+            @RequestParam(required = false) Integer maxMiles,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice){
+
+        List<Vehicle> vehicles = vehicleService.searchVehicles(make, model, color, type, minYear, maxYear, minMiles, maxMiles, minPrice, maxPrice);
 
         return new ResponseEntity<>(vehicles, HttpStatus.OK);
     }

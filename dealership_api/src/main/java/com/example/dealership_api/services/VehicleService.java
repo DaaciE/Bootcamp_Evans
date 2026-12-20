@@ -40,7 +40,7 @@ public class VehicleService {
         return vehicleRepository.save(vehicle);
         }
 
-    public Boolean delete(String vin){
+    public boolean delete(String vin){
         if(!vehicleRepository.existsById(vin)) {
             return false;
         }
@@ -50,8 +50,5 @@ public class VehicleService {
         }
 
     }
-
-
-
 
 }

@@ -4,10 +4,12 @@ import com.example.dealership_api.entities.Vehicle;
 import com.example.dealership_api.services.VehicleService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.swing.text.html.HTML;
 import java.util.List;
 
 
@@ -50,12 +52,33 @@ public class VehicleController {
 
     @PutMapping("/{vin}")
     public ResponseEntity<Vehicle> updateVehicle(@RequestBody @Valid Vehicle updateVehicle, @PathVariable String vin){
-        Vehicle updatedVehicle = vehicleService.update(vin, updateVehicle);
 
-        if(updatedVehicle == null){
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }else {
-            return new ResponseEntity<>(updatedVehicle, HttpStatus.OK);
+        try {
+            Vehicle updatedVehicle = vehicleService.update(vin, updateVehicle);
+
+            if (updatedVehicle == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            } else {
+                return new ResponseEntity<>(updatedVehicle, HttpStatus.OK);
+            }
+        }catch (IllegalArgumentException e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @DeleteMapping("/{vin}")
+    public ResponseEntity<Void> deleteVehicle(@PathVariable String vin){
+
+        try {
+            boolean deleteSuccessful = vehicleService.delete(vin);
+
+            if (deleteSuccessful) {
+                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+            } else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+        } catch (DataIntegrityViolationException e) {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 

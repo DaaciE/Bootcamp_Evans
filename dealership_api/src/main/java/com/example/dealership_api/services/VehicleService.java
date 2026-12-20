@@ -33,9 +33,22 @@ public class VehicleService {
         if(!vehicleRepository.existsById(vin)){
             return null;
         }
-        vehicleRepository.save(){
-
+        if(!vin.equals(vehicle.getVin())){
+            throw new IllegalArgumentException("VIN cannot be changed.");
         }
+
+        return vehicleRepository.save(vehicle);
+        }
+
+    public Boolean delete(String vin){
+        if(!vehicleRepository.existsById(vin)) {
+            return false;
+        }
+        else {
+            vehicleRepository.deleteById(vin);
+            return true;
+        }
+
     }
 
 

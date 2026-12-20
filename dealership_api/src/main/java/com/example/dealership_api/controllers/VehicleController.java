@@ -2,19 +2,17 @@ package com.example.dealership_api.controllers;
 
 import com.example.dealership_api.entities.Vehicle;
 import com.example.dealership_api.services.VehicleService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/vehicles")
+@RequestMapping("/vehicles")
 public class VehicleController {
     @Autowired
     private VehicleService vehicleService;
@@ -26,12 +24,38 @@ public class VehicleController {
         return new ResponseEntity<>(vehicles, HttpStatus.OK);
     }
 
-    @GetMapping("/{VIN}")
+    @GetMapping("/{vin}")
     public ResponseEntity<Vehicle> getVehicleByVin(@PathVariable String vin){
-        if (vehicleRepository.existsById(vehicle.getVin())){
-            return new ResponseEntity<>(, HttpStatus.OK);
-        } else {
+
+        Vehicle vehicle = vehicleService.getVehicleByVin(vin);
+
+        if(vehicle == null){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } else {
+            return new ResponseEntity<>(vehicle, HttpStatus.OK);
+        }
+
+    }
+
+    @PostMapping
+    public ResponseEntity<Vehicle> createVehicle (@RequestBody @Valid Vehicle vehicle){
+        Vehicle newVehicle = vehicleService.create(vehicle);
+
+        if(newVehicle == null){
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
+        }else {
+            return new ResponseEntity<>(newVehicle,HttpStatus.CREATED);
+        }
+    }
+
+    @PutMapping("/{vin}")
+    public ResponseEntity<Vehicle> updateVehicle(@RequestBody @Valid Vehicle updateVehicle, @PathVariable String vin){
+        Vehicle updatedVehicle = vehicleService.update(vin, updateVehicle);
+
+        if(updatedVehicle == null){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }else {
+            return new ResponseEntity<>(updatedVehicle, HttpStatus.OK);
         }
     }
 

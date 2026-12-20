@@ -1,7 +1,9 @@
 package com.example.dealership_api.services;
 
+import com.example.dealership_api.dto.VehiclePatchRequest;
 import com.example.dealership_api.entities.Vehicle;
 import com.example.dealership_api.entities.VehicleType;
+import com.example.dealership_api.mappers.VehicleMapper;
 import com.example.dealership_api.repositories.VehicleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -41,6 +43,22 @@ public class VehicleService {
 
         return vehicleRepository.save(vehicle);
         }
+
+    public Vehicle patch(String vin, VehiclePatchRequest patch) {
+        Vehicle vehicle = vehicleRepository.findById(vin).orElse(null);
+
+        if (vehicle == null) {
+            return null;
+        }
+
+        if (patch.vin() != null && !vin.equals(patch.vin())) {
+            throw new IllegalArgumentException("VIN cannot be changed.");
+        }
+
+        VehicleMapper.applyPatch(vehicle, patch);
+
+        return vehicleRepository.save(vehicle);
+    }
 
     public boolean delete(String vin){
         if(!vehicleRepository.existsById(vin)) {

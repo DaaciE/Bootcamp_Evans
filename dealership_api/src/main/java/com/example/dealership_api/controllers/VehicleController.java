@@ -1,5 +1,6 @@
 package com.example.dealership_api.controllers;
 
+import com.example.dealership_api.dto.VehiclePatchRequest;
 import com.example.dealership_api.entities.Vehicle;
 import com.example.dealership_api.entities.VehicleType;
 import com.example.dealership_api.services.VehicleService;
@@ -16,7 +17,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/vehicles")
+@RequestMapping("/api/vehicles")
 public class VehicleController {
     @Autowired
     private VehicleService vehicleService;
@@ -75,6 +76,23 @@ public class VehicleController {
                 return new ResponseEntity<>(updatedVehicle, HttpStatus.OK);
             }
         }catch (IllegalArgumentException e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PatchMapping("/{vin}")
+    public ResponseEntity<Vehicle> patchVehicle(@RequestBody @Valid VehiclePatchRequest patch, @PathVariable String vin) {
+
+        try {
+            Vehicle patchedVehicle = vehicleService.patch(vin, patch);
+
+            if (patchedVehicle == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            } else {
+                return new ResponseEntity<>(patchedVehicle, HttpStatus.OK);
+            }
+
+        } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }

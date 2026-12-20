@@ -37,15 +37,15 @@ public class Vehicle {
     @Column(name = "model", nullable = false, length = 100)
     private String model;
 
-    @NotNull(message = "Vehicle type is required")
-    @Enumerated(EnumType.ORDINAL)
-    @Column(name = "vehicleType", nullable = false)
-    private VehicleType vehicleType;
-
     @NotBlank(message = "Color is required")
     @Size(max = 100, message = "Color cannot exceed 100 characters")
     @Column(name = "color", nullable = false, length = 100)
     private String color;
+
+    @NotNull(message = "Vehicle type is required")
+    @Enumerated(EnumType.ORDINAL)
+    @Column(name = "vehicleType", nullable = false)
+    private VehicleType vehicleType;
 
     @NotNull(message = "Odometer reading is required")
     @PositiveOrZero(message = "Odometer cannot be negative")

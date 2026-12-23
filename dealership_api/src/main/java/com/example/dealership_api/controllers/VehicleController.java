@@ -81,7 +81,7 @@ public class VehicleController {
     }
 
     @PatchMapping("/{vin}")
-    public ResponseEntity<Vehicle> patchVehicle(@RequestBody @Valid VehiclePatchRequest patch, @PathVariable String vin) {
+    public ResponseEntity<Vehicle> patchVehicle(@RequestBody @Valid VehiclePatchRequest patch,  @PathVariable String vin) {
 
         try {
             Vehicle patchedVehicle = vehicleService.patch(vin, patch);

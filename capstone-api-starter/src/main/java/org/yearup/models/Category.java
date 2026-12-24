@@ -17,9 +17,7 @@ public class Category
     @Column(name = "description")
     private String description;
 
-    public Category()
-    {
-    }
+    public Category() {}
 
     public Category(int categoryId, String name, String description)
     {

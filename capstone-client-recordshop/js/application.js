@@ -32,6 +32,14 @@ function loadHome()
 {
     templateBuilder.build('home',{},'main')
 
+    axios.get(`${config.baseUrl}/products`)
+        .then(response => {
+            initializePriceSliders(response.data);
+        })
+        .catch(error => {
+            console.log(error);
+        });
+
     productService.search();
     categoryService.getAllCategories(loadCategories);
 }
@@ -93,6 +101,15 @@ function setSubcategory(control)
 
 function setMinPrice(control)
 {
+    //- Retrieves the maximum price slider.
+    // - Compares the two selected prices numerically.
+    // - If the minimum exceeds the maximum, it adjusts the minimum to match the maximum.
+    const maxSlider = document.getElementById("max-price");
+
+    if (Number(control.value) > Number(maxSlider.value)) {
+        control.value = maxSlider.value;
+    }
+
     // const slider = document.getElementById("min-price");
     const label = document.getElementById("min-price-display")
     label.innerText = control.value;
@@ -105,11 +122,16 @@ function setMinPrice(control)
 
 function setMaxPrice(control)
 {
+    const minSlider = document.getElementById("min-price");
+
+    if (Number(control.value) < Number(minSlider.value)) {
+        control.value = minSlider.value;
+    }
     // const slider = document.getElementById("min-price");
     const label = document.getElementById("max-price-display")
     label.innerText = control.value;
 
-    const value = control.value != 500 ? control.value : "";
+    const value = control.value != control.max ? control.value : "";
     productService.addMaxPriceFilter(value)
     productService.search();
 

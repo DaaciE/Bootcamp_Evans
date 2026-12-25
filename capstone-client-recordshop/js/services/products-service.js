@@ -59,11 +59,22 @@ class ProductService {
         if(price == 0 || price == "") this.clearMinPriceFilter();
         else this.filter.minPrice = price;
     }
-    addMaxPriceFilter(price)
-    {
+
+    /*
+    old method:
+    addMaxPriceFilter(price) {
         if(price == 0 || price == "") this.clearMaxPriceFilter();
         else this.filter.maxPrice = price;
+    }*/
+
+    //updated method: so no products show if min and max is 0
+    addMaxPriceFilter(price) {
+        if (price === "")
+            this.clearMaxPriceFilter();
+        else
+            this.filter.maxPrice = price;
     }
+
     addSubcategoryFilter(subCategory)
     {
         if(subCategory == "") this.clearSubcategoryFilter();

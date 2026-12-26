@@ -1,0 +1,405 @@
+/* VINIL 33 — For the record.
+   Add AFTER Bootstrap and the original storefront stylesheet.
+   Attach the vinil-* classes to existing HTML, keeping all IDs and handlers. */
+:root {
+    --vinil-olive: #85866A;
+    --vinil-dark-olive: #494B35;
+    --vinil-cream: #EEE8DB;
+    --vinil-oxblood: #842D36;
+    --vinil-black: #242320;
+    --vinil-gold: #C5A36B;
+    --vinil-paper: #F8F4EC;
+    --vinil-line: #D1C9B9;
+    --vinil-display: Georgia, "Times New Roman", serif;
+    --vinil-body: Arial, Helvetica, sans-serif;
+}
+
+/* General palette */
+body {
+    background: var(--vinil-cream);
+    color: var(--vinil-black);
+    font-family: var(--vinil-body);
+}
+body a { color: var(--vinil-oxblood); }
+body a:hover { color: var(--vinil-dark-olive); }
+:where(a, button, input, select):focus-visible {
+    outline: 3px solid var(--vinil-oxblood);
+    outline-offset: 3px;
+}
+
+/* Existing navigation: add class="vinil-header" to its outer element. */
+.vinil-header {
+    background: var(--vinil-black) !important;
+    color: var(--vinil-cream);
+    border-bottom: 3px solid var(--vinil-gold);
+    padding-block: .8rem;
+}
+.vinil-header .navbar-brand {
+    color: var(--vinil-cream);
+    font-family: var(--vinil-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+.vinil-header :is(.nav-link, .navbar-text) {
+    color: var(--vinil-cream);
+}
+.vinil-header :is(.nav-link:hover, .nav-link:focus) {
+    color: var(--vinil-gold);
+}
+
+/* Home hero — no external image or music required. */
+.vinil-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    min-height: 31rem;
+    background: var(--vinil-paper);
+    border: 1px solid var(--vinil-line);
+    overflow: hidden;
+    margin: 1.5rem auto 3rem;
+    max-width: 90rem;
+}
+.vinil-hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(1.8rem, 5vw, 5.5rem);
+}
+.vinil-hero__name {
+    font-family: var(--vinil-display);
+    color: var(--vinil-oxblood);
+    font-weight: 700;
+    font-size: clamp(3.8rem, 9vw, 9rem);
+    letter-spacing: -.085em;
+    line-height: .91;
+    margin: 0 0 1.4rem;
+}
+.vinil-hero__tagline {
+    font-family: var(--vinil-display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    margin: 0;
+}
+.vinil-hero__rule {
+    width: min(100%, 23rem);
+    height: 1px;
+    background: var(--vinil-gold);
+    margin: 1.75rem 0 1.5rem;
+}
+.vinil-hero__intro {
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 29rem;
+    margin: 0 0 1.6rem;
+}
+.vinil-button, .vinil-card .add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--vinil-oxblood);
+    background: var(--vinil-oxblood);
+    color: var(--vinil-cream);
+    border-radius: 0;
+    font-weight: 700;
+    padding: .8rem 1.25rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+.vinil-button:hover, .vinil-card .add-button:hover {
+    background: var(--vinil-black);
+    border-color: var(--vinil-black);
+    color: var(--vinil-cream);
+}
+.vinil-hero__art {
+    background: var(--vinil-olive);
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 4rem);
+    overflow: hidden;
+}
+/* Original decorative record motif echoing your slide cover. */
+.vinil-record {
+    position: relative;
+    width: min(100%, 27rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+            radial-gradient(circle, transparent 0 27%, #ffffff12 27.2% 27.5%, transparent 27.8%),
+            repeating-radial-gradient(circle, #242320 0 4px, #31302d 5px, #242320 6px 10px);
+    box-shadow: 14px 22px 36px #24232055, inset 0 0 0 7px #242320;
+    display: grid;
+    place-items: center;
+    transform: rotate(-10deg);
+}
+.vinil-record::before {
+    content: "";
+    position: absolute;
+    width: 35%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--vinil-oxblood);
+    border: 3px solid var(--vinil-gold);
+}
+.vinil-record::after {
+    content: "";
+    position: absolute;
+    width: 2.2%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--vinil-cream);
+}
+.vinil-record__label {
+    position: relative;
+    z-index: 1;
+    transform: translateY(-1.3rem);
+    max-width: 30%;
+    color: var(--vinil-cream);
+    font-family: var(--vinil-display);
+    font-size: clamp(.68rem, 1.5vw, 1rem);
+    letter-spacing: -.025em;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Existing filter and catalog containers: opt-in classes */
+.vinil-catalog { scroll-margin-top: 1rem; margin-bottom: 4rem; }
+.vinil-catalog__title {
+    font-family: var(--vinil-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--vinil-oxblood);
+    border-bottom: 1px solid var(--vinil-gold);
+    padding-bottom: .7rem;
+    margin-bottom: 1.5rem;
+}
+.vinil-filter {
+    background: var(--vinil-paper);
+    border-top: 5px solid var(--vinil-olive);
+    padding: 1.25rem;
+    border-radius: 0;
+}
+.vinil-filter .form-label {
+    color: var(--vinil-black);
+    font-weight: 700;
+}
+.vinil-filter :is(.form-select, .form-control) {
+    border: 1px solid var(--vinil-olive);
+    border-radius: 0;
+    background-color: var(--vinil-paper);
+    color: var(--vinil-black);
+}
+.vinil-filter .form-range { accent-color: var(--vinil-oxblood); }
+.vinil-filter .form-range::-webkit-slider-thumb { background: var(--vinil-oxblood); }
+.vinil-filter .form-range::-moz-range-thumb { background: var(--vinil-oxblood); }
+.vinil-filter .form-range::-webkit-slider-runnable-track { background: var(--vinil-gold); }
+.vinil-filter .form-range::-moz-range-track { background: var(--vinil-gold); }
+
+/* Add vinil-card to the repeated product card, and vinil-cover to its image.
+   No changes to product data, image URLs, login rules or add-button handlers. */
+.vinil-card {
+    height: 100%;
+    background: var(--vinil-paper);
+    border: 1px solid var(--vinil-line);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.vinil-card:hover {
+    border-color: var(--vinil-olive);
+    box-shadow: 0 7px 16px #24232014;
+}
+.vinil-card :is(.card-title, .product-title) {
+    font-family: var(--vinil-display);
+    color: var(--vinil-black);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+.vinil-card .card-body { padding: 1.15rem; }
+.vinil-card .vinil-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--vinil-cream);
+}
+.vinil-card .vinil-price {
+    font-weight: 700;
+    color: var(--vinil-oxblood);
+}
+.vinil-footer {
+    background: var(--vinil-black);
+    color: var(--vinil-cream);
+    border-top: 4px solid var(--vinil-gold);
+    padding: 2rem 1.5rem;
+}
+
+@media (max-width: 767px) {
+    .vinil-hero { grid-template-columns: 1fr; margin: 1rem auto 2rem; }
+    .vinil-hero__copy { padding: 2rem 1.5rem; }
+    .vinil-hero__art { padding: 2rem; }
+    .vinil-record { width: min(75vw, 19rem); }
+    .vinil-hero__name { font-size: clamp(3.8rem, 15vw, 6.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vinil-card { transition: none; }
+}
+
+#main:has(> .vinil-home) {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 87vh;
+    margin-top: 0;
+}
+
+.vinil-home {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.vinil-shop-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.vinil-home #content {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.vinil-card .photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+}
+
+.vinil-card .photo > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    border: none;
+}
+
+/* 3D PRODUCT CARD EFFECT */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .vinil-card {
+        transition: transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .vinil-card:hover {
+        transform: perspective(850px)
+        translateY(-8px)
+        rotateX(5deg)
+        rotateY(-4deg);
+
+        box-shadow: 10px 15px 25px #24232030;
+    }
+}
+
+/* 3D VINYL RECORD */
+
+.vinil-record {
+    transform: perspective(900px)
+    rotateX(12deg)
+    rotateY(-17deg)
+    rotateZ(-10deg);
+
+    box-shadow:
+            20px 28px 35px #24232055,
+            inset 0 0 0 7px #242320;
+
+    border-bottom: 5px solid #151512;
+}
+
+/* VINIL 33 NAVIGATION */
+
+.vinil-header {
+    height: auto;
+    min-height: 90px;
+    padding: 18px 30px;
+    box-shadow: none;
+    gap: 20px;
+}
+
+.vinil-header #links,
+.vinil-header .vinil-account {
+    display: flex;
+    align-items: center;
+    height: auto;
+    gap: 25px;
+}
+
+.vinil-header a {
+    color: var(--vinil-cream);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.vinil-header a:hover {
+    color: var(--vinil-gold);
+}
+
+/* Custom wordmark */
+
+.vinil-header .vinil-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-right: 25px;
+}
+
+.vinil-brand-name {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.vinil-brand-name span {
+    color: var(--vinil-gold);
+}
+
+.vinil-brand-slogan {
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--vinil-gold);
+}
+
+/* Shopping cart */
+
+.vinil-header .cart {
+    display: flex;
+    align-items: center;
+    color: var(--vinil-gold);
+}
+
+/* Responsive navigation */
+
+@media (max-width: 767px) {
+    .vinil-header {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .vinil-header #links,
+    .vinil-header .vinil-account {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}

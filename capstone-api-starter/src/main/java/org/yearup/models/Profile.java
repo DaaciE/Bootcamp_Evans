@@ -3,7 +3,7 @@ package org.yearup.models;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "profiles")
+@Table(name = "profiles") 
 public class Profile
 {
     @Id

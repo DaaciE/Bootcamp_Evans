@@ -27,7 +27,9 @@ class ProductService {
             }
             if(this.filter.subCategory)
             {
-                const sub = `subCategory=${this.filter.subCategory}`;
+                //adding this encodeURIComponent, to convert special characters into a URL-safe format
+                // so API receives the full genre
+                const sub = `subCategory=${encodeURIComponent(this.filter.subCategory)}`;
                 if(qs.length>0) {   qs += `&${sub}`; }
                 else { qs = sub; }
             }

@@ -1,20 +1,39 @@
 {{#products}}
-<div class="product">
-    <div>
-        <h4>{{name}}</h4>
-        <div class="photo">
-            <img src="./images/products/{{imageUrl}}" alt=""
-                 onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')"
-            >
-          <h4 class="price">${{price}}</h4>
-        </div>
-        <div>
-            <p>{{description}}</p>
-        </div>
+
+<div class="product vinil-card">
+
+    <div class="photo">
+
+        <img class="vinil-cover"
+             src="./images/products/{{imageUrl}}"
+             alt="{{name}}"
+             onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')">
 
     </div>
-    <div class="add-button">
-        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+
+    <div class="card-body">
+
+        <h4 class="card-title">{{name}}</h4>
+
+        <p class="price vinil-price">
+            ${{price}}
+        </p>
+
+        <p class="product-description">
+            {{description}}
+        </p>
+
     </div>
+
+    <div class="add-button">
+
+        <button class="btn vinil-button"
+                onclick="cartService.addToCart({{productId}})">
+            Add to Cart
+        </button>
+
+    </div>
+
 </div>
+
 {{/products}}
